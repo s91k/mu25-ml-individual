@@ -4,9 +4,11 @@ Jag har valt datasetet urban_heat_island.csv från som är en del av [Urban Clim
 
 ### Kolumner
 |Kolumn|Datatyp|Beskrivning|
+| --- | --- | --- |
 |sensor_id|string|Identifierare för UHI-sensorn (Urban Heat Island)|
-|city / country|string|Plats (stad / land)|
-|district|string|Stadsdel eller närområde|
+|city|string|Stad|
+|country|string|Land)|
+|district|string|Stadsdel|
 |surface_type|string|Yttyp, exempelvis asfaltväg (asphalt_road), parkgräs (park_grass), grönt tak (green_roof), trädkronor (tree_canopy), vattenområde (water_body) med mera|
 |land_use|string|Markanvändningsklassificering|
 |impervious_surface_pct|int|Andel ogenomsläppliga ytor (%) inom en radie på 200 meter|

@@ -4,6 +4,7 @@ Jag har valt datasetet urban_heat_island.csv från som är en del av [Urban Clim
 
 ### Kolumner
 |Kolumn|Datatyp|Beskrivning|
+| --- | --- | --- |
 |sensor_id|string|Identifierare för UHI-sensorn (Urban Heat Island)|
 |city / country|string|Plats (stad / land)|
 |district|string|Stadsdel eller närområde|
