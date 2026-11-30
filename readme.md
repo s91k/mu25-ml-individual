@@ -5,9 +5,9 @@ Jag har valt datasetet urban_heat_island.csv från som är en del av [Urban Clim
 ### Kolumner
 |Kolumn|Datatyp|Beskrivning|
 | --- | --- | --- |
-|sensor_id|string|Identifierare för sensorn)|
+|sensor_id|string|Identifierare för sensorn|
 |city|string|Stad|
-|country|string|Land)|
+|country|string|Land|
 |district|string|Stadsdel|
 |surface_type|string|Typ av yta, exempelvis asfaltväg (asphalt_road), parkgräs (park_grass), grönt tak (green_roof), trädkronor (tree_canopy), vattenområde (water_body) med mera|
 |land_use|string|Markanvändningsklassificering|
