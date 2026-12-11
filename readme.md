@@ -1,52 +1,48 @@
 # MU25 Maskininlärning och python - Individuell uppgift
-## Dataset
-Jag har valt datasetet urban_heat_island.csv från som är en del av [Urban Climate & AI Response: Nordic-Baku Network](https://www.kaggle.com/datasets/olaflundstrom/urban-climate-and-ai-response-nordic-baku-network?select=urban_heat_island.csv). Datasetet beskriver hur temperaturen i städer sklijer sig från landsbyggden (framförallt blir städer varmare, sk. "heat islands"). Datan består främst av observationer från sensorer som placerat i ett antal städer samt information om sensorns omgivning. Det finns även temperaturdata från landsbyggden samt ett antal kolumner med förutsägelser av AI.
+Maskininlärningprojekt som tränar en modell för att förutsäga luftföroreningar (PM2.5, dvs. partikelmassan för partiklar med en diameter upp till 2,5 mikrometer) och ett API som använder modellen.
 
-### Kolumner
-|Kolumn|Datatyp|Beskrivning|
-| --- | --- | --- |
-|sensor_id|string|Identifierare för UHI-sensorn (Urban Heat Island)|
-|city|string|Stad|
-|country|string|Land)|
-|district|string|Stadsdel|
-|surface_type|string|Yttyp, exempelvis asfaltväg (asphalt_road), parkgräs (park_grass), grönt tak (green_roof), trädkronor (tree_canopy), vattenområde (water_body) med mera|
-|land_use|string|Markanvändningsklassificering|
-|impervious_surface_pct|int|Andel ogenomsläppliga ytor (%) inom en radie på 200 meter|
-|tree_cover_pct|int|Andel trädkronstäckning (%) inom en radie på 200 meter|
-|albedo|float|Ytans albedo (reflektionsförmåga), 0–1|
-|urban_air_temp_c|float|Uppmätt lufttemperatur i stadsmiljö (°C)|
-|rural_reference_temp_c|float|Referenstemperatur från närmaste mätstation på landsbygden (°C)|
-|uhi_intensity_c|float|Intensiteten i den urbana värmeöeffekten (°C över temperaturen på landsbygden)|
-|land_surface_temp_c|float|Markytans temperatur (LST – Land Surface Temperature) (°C)|
-|urban_relative_humidity_pct|int|Relativ luftfuktighet i stadsmiljö (%)|
-|rural_relative_humidity_pct|int|Relativ luftfuktighet på landsbygden (%)|
-|solar_radiation_wm2|float|Inkommande kortvågig solstrålning (W/m²)|
-|wbgt_heat_stress_c|float|Värmebelastningsindex enligt WBGT (Wet-Bulb Globe Temperature) (°C)|
-|heat_stress_category|string|Kategori för värmebelastning: låg (Low), måttlig (Moderate), hög (High) eller extrem (Extreme)|
-|green_infra_cooling_c|float|Uppskattad temperatursänkning genom grön infrastruktur (°C)|
-|ai_temp_forecast_6h|float|AI-genererad temperaturprognos för de kommande 6 timmarna (°C)|
-|ai_heat_risk_score|float|AI-genererat värmeriskvärde (0–1)|
-|ai_cooling_recommendation|string|AI-genererat förslag på åtgärder för att kyla stadsmiljön|
-|adaptation_policy_score|float|Poäng för effektiviteten i stadens klimatanpassningspolitik med fokus på grön infrastruktur|
+## Installera och starta API:et
+Steg för att installera och köra API:et på Windows:
+* Gå till mappen api i terminalen.
+* Kör `python -m pip install -r requirements.txt` för att installera dependencies.
+* Kör `python app.py` för att start API:et.
 
-### Frågeställning
-"Kan vi förutsäga vilken tempeatur en specifik plats i stad kommer ha utifrån information om platsen samt en referenstemperatur på den landsbyggden?"
+## End-points
+API:et har endast en end-point (`POST /predict`) som tar emot ett JSON-objekt som innehåller data om nuvarande tid, luftkvalité och vindstyrka och returnerar ett förutsagt PM2.5 en timme fram i tiden.
 
-#### target(y)
-urban_air_temp_c
+## Exempelanrop
+### Anrop
+```
+import requests
 
-#### features(X)
-* sensor_id
-* surface_type
-* land_use
-* impervious_surface_pct
-* albedo, rural_reference_temp_c
-* uhi_intensity_c
-* land_surface_temp_c
-* urban_relative_humidity_pct
-* urban_relative_humidity_pct
-* rural_relative_humidity_pct
-* solar_radiation_wm2
-* wbgt_heat_stress_c
-* heat_stress_category
-* green_infra_cooling_c
+url = "http://127.0.0.1:5000/predict"
+
+data = {
+    "hour": "3",
+    "month": "8",
+    "PM2.5": "108.0",
+    "PM10": "108.0",
+    "SO2": "2.0",
+    "NO2": "36.0",
+    "CO": "800.0",
+    "WSPM": "0.6",
+    "PM2.5_diff": "-6.0",
+    "PM10_diff": "-6.0",
+    "SO2_diff": "0.0",
+    "NO2_diff": "2.0",
+    "CO_diff": "0.0",
+    "WSPM_diff": "-1.0"
+}
+
+response = requests.post(url, json=data, timeout=10)
+
+print("Status code:", response.status_code)
+print("Response:", response.text)
+```
+### Svar
+```
+Status code: 200
+Response: {
+  "future_PM2.5": "108.6"
+}
+```
